@@ -1,6 +1,8 @@
 import '../i18n';
 // Background tasks must be registered at module scope, before anything renders.
 import '../services/tracking/tasks';
+// Notification handler + "new achievement" listener, also needed when woken in the background.
+import { startNotifications } from '../services/notifications';
 
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -35,6 +37,8 @@ export default function RootLayout() {
   useTrackingLifecycle(hydrated && onboardingDone);
   // Browser version: load a newer deploy instead of a cached old one.
   useEffect(() => startWebUpdateChecks(), []);
+  // Sunday review + taps on notifications (phone only).
+  useEffect(() => (hydrated && onboardingDone ? startNotifications() : undefined), [hydrated, onboardingDone, language]);
 
   return (
     <SafeAreaProvider>
@@ -52,6 +56,7 @@ export default function RootLayout() {
               <Stack.Screen name="trip/start" />
               <Stack.Screen name="trip/stop" />
               <Stack.Screen name="trip/[id]" />
+              <Stack.Screen name="review" />
             </Stack.Protected>
           </Stack>
         ) : null}

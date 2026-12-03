@@ -13,7 +13,7 @@ Tech-Stack: Expo SDK 58 · React Native · TypeScript · expo-router · Reanimat
 | 1 | Projekt, Struktur, Design-Tokens, Navigation, Onboarding (Sprache, Design), Startanimation, EAS | ✅ |
 | 2 | Fahrterkennung, SQLite, Simulation, Tests, Diagnose | ✅ |
 | 3 | Fahrtenliste, Fahrtdetail mit Streckenskizze + Tempo-Diagramm, Live-Tacho | ✅ |
-| 4 | Wochenübersicht, Erfolge, Wochenrückblick | – |
+| 4 | Wochenübersicht, Erfolge, Wochenrückblick (Mitteilung So 18 Uhr) | ✅ |
 | 5 | Supabase: Konto, Freunde, Rangliste | – |
 | 6 | Feinschliff, Texte, Icon, README | – |
 

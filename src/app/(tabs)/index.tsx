@@ -1,6 +1,7 @@
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 
 import { TrackingCard } from '../../components/TrackingCard';
@@ -81,6 +82,17 @@ export default function WeekScreen() {
         </View>
 
         {week.trips === 0 ? <Body muted>{t('week.emptyText')}</Body> : null}
+
+        <Pressable
+          onPress={() => router.push('/review')}
+          accessibilityRole="button"
+          style={({ pressed }) => [styles.reviewRow, { backgroundColor: pressed ? theme.colors.surfaceElevated : theme.colors.surface }]}
+        >
+          <Text style={{ color: theme.colors.text, fontSize: 16, fontWeight: '600', flex: 1 }}>{t('review.open')}</Text>
+          <Svg width={8} height={14} viewBox="0 0 8 14">
+            <Path d="M1.5 1.5 L6.5 7 L1.5 12.5" stroke={theme.colors.textMuted} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </Svg>
+        </Pressable>
       </View>
 
       {driving ? null : tracking}
@@ -102,4 +114,5 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: 14 },
   stat: { flex: 1, paddingHorizontal: 2 },
   divider: { width: StyleSheet.hairlineWidth, marginHorizontal: 12 },
+  reviewRow: { flexDirection: 'row', alignItems: 'center', borderRadius: 16, paddingHorizontal: 16, minHeight: 54 },
 });

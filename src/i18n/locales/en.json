@@ -108,8 +108,84 @@
     "text": "Invite friends with a code or link and compare your week – by distance, trips and streak."
   },
   "achievements": {
-    "title": "Badges",
-    "text": "Unlock badges for distance, streaks and special trips. Never for high speed."
+    "title": "Achievements",
+    "text": "Unlock badges for distance, streaks and special trips. Never for speed.",
+    "summary": "{{done}} of {{total}} unlocked",
+    "unlockedOn": "Unlocked on {{date}}",
+    "groups": {
+      "trips": "Trips",
+      "distance": "Distance",
+      "streak": "Streaks",
+      "special": "Special trips"
+    },
+    "items": {
+      "firstTrip": {
+        "title": "First trip",
+        "desc": "Your first recorded trip"
+      },
+      "trips10": {
+        "title": "10 trips",
+        "desc": "10 trips recorded"
+      },
+      "trips50": {
+        "title": "50 trips",
+        "desc": "50 trips recorded"
+      },
+      "trips100": {
+        "title": "100 trips",
+        "desc": "100 trips recorded"
+      },
+      "km100": {
+        "title": "100 km",
+        "desc": "100 km driven in total"
+      },
+      "km500": {
+        "title": "500 km",
+        "desc": "500 km driven in total"
+      },
+      "km1000": {
+        "title": "1,000 km",
+        "desc": "1,000 km driven in total"
+      },
+      "km5000": {
+        "title": "5,000 km",
+        "desc": "5,000 km driven in total"
+      },
+      "streak3": {
+        "title": "3 days in a row",
+        "desc": "Drove on 3 days in a row"
+      },
+      "streak7": {
+        "title": "A week in a row",
+        "desc": "Drove on 7 days in a row"
+      },
+      "streak30": {
+        "title": "30 days in a row",
+        "desc": "Drove on 30 days in a row"
+      },
+      "longTrip": {
+        "title": "Long haul",
+        "desc": "A single trip over 100 km"
+      },
+      "week200": {
+        "title": "Big week",
+        "desc": "200 km in one week (Mon to Sun)"
+      },
+      "earlyBird": {
+        "title": "Early bird",
+        "desc": "Set off between 4 and 6 am"
+      },
+      "nightOwl": {
+        "title": "Night owl",
+        "desc": "Set off between midnight and 4 am"
+      },
+      "weekend": {
+        "title": "Weekend trip",
+        "desc": "A trip on Saturday or Sunday"
+      }
+    },
+    "notifTitle": "New achievement: {{title}}",
+    "notifMany": "{{count}} new achievements unlocked"
   },
   "settings": {
     "title": "Settings",
@@ -248,5 +324,19 @@
     "duration": "Driving time",
     "distance": "Distance",
     "noSignal": "Waiting for GPS …"
+  },
+  "review": {
+    "title": "Weekly review",
+    "open": "Review of last week",
+    "week": "Week of {{range}}",
+    "vsLast": "vs. previous week",
+    "same": "same as previous week",
+    "noPrev": "No trips the week before",
+    "longest": "Longest trip",
+    "busiest": "Busiest day",
+    "newAchievements": "New achievements",
+    "none": "No trips this week.",
+    "notifTitle": "Your weekly review",
+    "notifBody": "See how your week went."
   }
 }
