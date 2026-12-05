@@ -20,6 +20,13 @@ export const tripRepository = Object.assign(store, {
       .sort((a, b) => b.startedAt - a.startedAt)
       .slice(offset, offset + limit) as Trip[];
   },
+  async setHighway(tripId: string, highwayM: number) {
+    const trip = store.trips.get(tripId);
+    if (trip) {
+      trip.highwayM = highwayM;
+      scheduleSave();
+    }
+  },
   async countTrips() {
     return [...store.trips.values()].filter((t) => t.status === 'completed').length;
   },

@@ -16,6 +16,7 @@ export type FamilyId =
   | 'dayKm'
   | 'weekKm'
   | 'monthKm'
+  | 'highwayKm'
   // time
   | 'hours'
   | 'longDrive'
@@ -48,6 +49,7 @@ export const FAMILIES: AchievementFamily[] = [
   { id: 'dayKm', group: 'distance', tiers: [100, 300, 500, 1000] },
   { id: 'weekKm', group: 'distance', tiers: [100, 200, 500, 1000] },
   { id: 'monthKm', group: 'distance', tiers: [500, 1000, 2000, 5000] },
+  { id: 'highwayKm', group: 'distance', tiers: [100, 500, 1000, 5000] },
   { id: 'hours', group: 'time', tiers: [1, 10, 50, 100, 500] },
   { id: 'longDrive', group: 'time', tiers: [1, 2, 4] },
   { id: 'streak', group: 'streak', tiers: [3, 7, 30, 100] },
@@ -117,6 +119,7 @@ export function computeFamilies(trips: TripLike[], now = Date.now()): FamilyStat
   let count = 0;
   let totalKm = 0;
   let totalH = 0;
+  let highwayKm = 0;
   let streak = 0;
   let lastDay: number | null = null;
   let weekendTrips = 0;
@@ -140,6 +143,7 @@ export function computeFamilies(trips: TripLike[], now = Date.now()): FamilyStat
     count += 1;
     totalKm += km;
     totalH += h;
+    highwayKm += (trip.highwayM ?? 0) / 1000;
 
     if (lastDay === null) streak = 1;
     else if (day === nextDay(lastDay)) streak += 1;
@@ -174,6 +178,7 @@ export function computeFamilies(trips: TripLike[], now = Date.now()): FamilyStat
     bump('dayKm', d.km, t);
     bump('weekKm', weekKm.get(wk)!, t);
     bump('monthKm', monthKm.get(monthKey)!, t);
+    bump('highwayKm', highwayKm, t);
     bump('hours', totalH, t);
     bump('longDrive', h, t);
     bump('streak', streak, t);

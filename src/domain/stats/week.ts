@@ -4,6 +4,8 @@ export interface TripLike {
   startedAt: number;
   distanceM: number;
   durationS: number;
+  /** Estimated motorway distance (older trips may not have it). */
+  highwayM?: number;
 }
 
 export interface DayStat {

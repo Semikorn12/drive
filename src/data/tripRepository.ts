@@ -13,6 +13,7 @@ interface TripRow {
   duration_s: number;
   avg_speed_kmh: number;
   max_speed_kmh: number;
+  highway_m: number;
   start_lat: number | null;
   start_lon: number | null;
   end_lat: number | null;
@@ -36,6 +37,7 @@ const toTrip = (r: TripRow): Trip => ({
   durationS: r.duration_s,
   avgSpeedKmh: r.avg_speed_kmh,
   maxSpeedKmh: r.max_speed_kmh,
+  highwayM: r.highway_m ?? 0,
   startLat: r.start_lat,
   startLon: r.start_lon,
   endLat: r.end_lat,
@@ -56,6 +58,7 @@ export const tripRepository: TripStore & {
   listTrips(opts?: { limit?: number; offset?: number; since?: number; until?: number }): Promise<Trip[]>;
   countTrips(): Promise<number>;
   getChanges(tripId: string): Promise<TripChange[]>;
+  setHighway(tripId: string, highwayM: number): Promise<void>;
 } = {
   async createTrip(input: { id: string; startedAt: number; source: TripSource; vehicleType: VehicleType }) {
     const db = await getDb();
@@ -101,7 +104,7 @@ export const tripRepository: TripStore & {
     const db = await getDb();
     await db.runAsync(
       `UPDATE trips SET status = 'completed', started_at = ?, ended_at = ?, distance_m = ?, duration_s = ?,
-         avg_speed_kmh = ?, max_speed_kmh = ?, start_lat = ?, start_lon = ?, end_lat = ?, end_lon = ?, updated_at = ?
+         avg_speed_kmh = ?, max_speed_kmh = ?, highway_m = ?, start_lat = ?, start_lon = ?, end_lat = ?, end_lon = ?, updated_at = ?
        WHERE id = ?`,
       s.startedAt,
       s.endedAt,
@@ -109,6 +112,7 @@ export const tripRepository: TripStore & {
       s.durationS,
       s.avgSpeedKmh,
       s.maxSpeedKmh,
+      s.highwayM,
       first.lat,
       first.lon,
       last.lat,
@@ -116,6 +120,11 @@ export const tripRepository: TripStore & {
       Date.now(),
       tripId,
     );
+  },
+
+  async setHighway(tripId: string, highwayM: number) {
+    const db = await getDb();
+    await db.runAsync('UPDATE trips SET highway_m = ? WHERE id = ?', highwayM, tripId);
   },
 
   async deletePointsAfter(tripId: string, t: number) {

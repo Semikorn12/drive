@@ -196,6 +196,11 @@
       "seasons": {
         "name": "Vier Jahreszeiten",
         "tier": "In {{value}} Jahreszeiten gefahren"
+      },
+      "highwayKm": {
+        "name": "Autobahn-Kilometer",
+        "tier": "{{value}} km auf Autobahn & Schnellstraße",
+        "note": "Gezählt wird Strecke, auf der du mindestens 1 Minute über 100 km/h fährst. Nur die Kilometer zählen – schneller fahren bringt nichts extra."
       }
     },
     "notifTitle": "Neuer Erfolg: {{title}}",

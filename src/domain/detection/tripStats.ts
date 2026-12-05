@@ -14,6 +14,8 @@ export interface TripStats {
   durationS: number;
   avgSpeedKmh: number;
   maxSpeedKmh: number;
+  /** Estimated motorway distance (see highwayDistanceM). */
+  highwayM: number;
 }
 
 /**
@@ -64,7 +66,8 @@ export function computeTripStats(
   }
   if (speeds.length > 0 && speeds.length < 3) maxSpeedKmh = Math.min(...speeds);
 
-  return { startedAt, endedAt: end, distanceM, durationS, avgSpeedKmh, maxSpeedKmh };
+  const highwayM = highwayDistanceM(good.filter((p) => endedAt == null || p.t <= endedAt), config);
+  return { startedAt, endedAt: end, distanceM, durationS, avgSpeedKmh, maxSpeedKmh, highwayM };
 }
 
 export type TripVerdict = { keep: true } | { keep: false; reason: 'tooShort' };
@@ -72,4 +75,49 @@ export type TripVerdict = { keep: true } | { keep: false; reason: 'tooShort' };
 /** Rule from the spec: trips under 500 m are discarded. */
 export function judgeTrip(stats: TripStats, config: DetectorConfig = DEFAULT_DETECTOR_CONFIG): TripVerdict {
   return stats.distanceM < config.minTripMeters ? { keep: false, reason: 'tooShort' } : { keep: true };
+}
+
+/** Speed from which a stretch counts as motorway (km/h). Rural roads in Germany end at 100. */
+export const HIGHWAY_MIN_KMH = 100;
+/** A fast stretch must last this long (s) – a short overtaking manoeuvre doesn't count. */
+export const HIGHWAY_MIN_RUN_S = 60;
+/** Short dips below the speed (e.g. a slower lorry) don't end the stretch (s). */
+const HIGHWAY_GRACE_S = 20;
+
+/**
+ * "Motorway kilometres", estimated from speed only (no maps – everything stays on the phone):
+ * distance driven in stretches of at least 60 s above 100 km/h.
+ * Only the DISTANCE counts – driving faster gives no extra credit.
+ */
+export function highwayDistanceM(points: LocationSample[], config: DetectorConfig = DEFAULT_DETECTOR_CONFIG): number {
+  let total = 0;
+  let runStart: number | null = null;
+  let lastFast = 0;
+  let runDist = 0;
+  let prev: LocationSample | null = null;
+  const close = () => {
+    if (runStart != null && lastFast - runStart >= HIGHWAY_MIN_RUN_S * 1000) total += runDist;
+    runStart = null;
+    runDist = 0;
+  };
+  for (const p of points) {
+    if (prev) {
+      const dt = (p.t - prev.t) / 1000;
+      const d = haversineM(prev.lat, prev.lon, p.lat, p.lon);
+      if (dt <= 0 || msToKmh(d / dt) > config.maxPlausibleKmh) continue; // GPS jump
+      const v = effectiveSpeed(p, prev);
+      const fast = v != null && msToKmh(v) >= HIGHWAY_MIN_KMH;
+      if (fast) {
+        if (runStart == null) runStart = prev.t;
+        lastFast = p.t;
+        runDist += d;
+      } else if (runStart != null) {
+        if (p.t - lastFast > HIGHWAY_GRACE_S * 1000) close();
+        else runDist += d; // short dip inside the stretch
+      }
+    }
+    prev = p;
+  }
+  close();
+  return total;
 }

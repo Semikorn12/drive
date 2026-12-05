@@ -86,6 +86,10 @@ export const MIGRATIONS: string[] = [
     value TEXT NOT NULL
   );
   `,
+  // v3 – estimated motorway distance per trip (for the "Autobahn-Kilometer" achievement)
+  `
+  ALTER TABLE trips ADD COLUMN highway_m REAL NOT NULL DEFAULT 0;
+  `,
 ];
 
 export const DB_NAME = 'drive.db';

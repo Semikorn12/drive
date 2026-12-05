@@ -41,6 +41,10 @@ export function FamilyCard({ f, divider }: { f: FamilyState; divider?: boolean }
         </View>
       </View>
 
+      {i18n.exists(`achievements.items.${f.id}.note`) ? (
+        <Text style={{ color: theme.colors.textMuted, fontSize: 12, lineHeight: 17, marginLeft: 58 }}>{t(`achievements.items.${f.id}.note`)}</Text>
+      ) : null}
+
       {/* Level chips: reached ones are filled */}
       <View style={styles.chips}>
         {f.tiers.map((target, i) => {

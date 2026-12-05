@@ -14,6 +14,8 @@ export interface Trip {
   durationS: number;
   avgSpeedKmh: number;
   maxSpeedKmh: number;
+  /** Estimated motorway distance in metres (speed-based, see highwayDistanceM). */
+  highwayM: number;
   startLat: number | null;
   startLon: number | null;
   endLat: number | null;

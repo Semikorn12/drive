@@ -196,6 +196,11 @@
       "seasons": {
         "name": "Four seasons",
         "tier": "Drove in {{value}} seasons"
+      },
+      "highwayKm": {
+        "name": "Motorway kilometres",
+        "tier": "{{value}} km on motorways",
+        "note": "Counts distance driven for at least 1 minute above 100 km/h. Only the kilometres count – driving faster earns nothing extra."
       }
     },
     "notifTitle": "New achievement: {{title}}",

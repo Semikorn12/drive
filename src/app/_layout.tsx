@@ -14,6 +14,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { IntroAnimation } from '../components/brand/IntroAnimation';
 import { applyLanguage } from '../i18n';
 import { useTrackingLifecycle } from '../hooks/useTrackingLifecycle';
+import { backfillHighwayOnce } from '../services/backfill';
 import { startWebUpdateChecks } from '../services/webUpdate';
 import { autoStartWebTracking } from '../services/tracking/webTracker';
 import { useSettings } from '../state/settingsStore';
@@ -38,6 +39,10 @@ export default function RootLayout() {
   useTrackingLifecycle(hydrated && onboardingDone);
   // Browser version: load a newer deploy instead of a cached old one.
   useEffect(() => startWebUpdateChecks(), []);
+  // One-time: motorway kilometres for trips recorded before that achievement existed.
+  useEffect(() => {
+    if (hydrated) void backfillHighwayOnce().catch(() => {});
+  }, [hydrated]);
   // Browser: switch detection on automatically – no "Allow location" tap needed.
   useEffect(() => {
     if (Platform.OS === 'web' && hydrated && onboardingDone) autoStartWebTracking();
