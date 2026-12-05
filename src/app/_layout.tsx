@@ -8,7 +8,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { IntroAnimation } from '../components/brand/IntroAnimation';
@@ -37,6 +37,14 @@ export default function RootLayout() {
   useTrackingLifecycle(hydrated && onboardingDone);
   // Browser version: load a newer deploy instead of a cached old one.
   useEffect(() => startWebUpdateChecks(), []);
+
+  // Browser: colour Safari's bars and the page background like the app (dark or light).
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    document.documentElement.style.backgroundColor = t.colors.background;
+    document.body.style.backgroundColor = t.colors.background;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.colors.background);
+  }, [t.colors.background]);
   // Sunday review + taps on notifications (phone only).
   useEffect(() => (hydrated && onboardingDone ? startNotifications() : undefined), [hydrated, onboardingDone, language]);
 
