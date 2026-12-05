@@ -34,7 +34,9 @@ const head = [
   '<meta name="apple-mobile-web-app-title" content="Dr!ve">',
   `<link rel="apple-touch-icon" href="${BASE}/apple-touch-icon.png">`,
   `<link rel="manifest" href="${BASE}/manifest.webmanifest">`,
-  '<style>html,body{background:#070F2B;overscroll-behavior:none}#root{min-height:100%}</style>',
+  // #root pinned to all four screen edges: on the iPhone home screen a 100% height ends above the
+  // home indicator and leaves a grey strip under the tab bar.
+  '<style>html,body{background:#070F2B;overscroll-behavior:none;margin:0}#root{position:fixed;top:0;right:0;bottom:0;left:0}</style>',
 ].join('');
 let html = readFileSync(`${OUT}/index.html`, 'utf8');
 html = html.replace(/<meta name="viewport" content="([^"]*)"/, (_m, c) =>

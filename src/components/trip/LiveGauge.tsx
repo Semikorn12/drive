@@ -9,6 +9,7 @@ import { useSettings } from '../../state/settingsStore';
 import { useTheme } from '../../theme';
 import { formatDistance, formatStopwatch } from '../../utils/format';
 import { Label } from '../ui/Typography';
+import { DIAL_KMH, DIAL_MPH, dialFraction } from './dialScale';
 
 /** SVG text uses a serif default in browsers. */
 const SVG_FONT = Platform.OS === 'web' ? 'system-ui, -apple-system, Segoe UI, sans-serif' : undefined;
@@ -30,13 +31,6 @@ function arc(from: number, to: number, r: number): string {
   const b = polar(to, r);
   const large = to - from > 180 ? 1 : 0;
   return `M${a.x.toFixed(2)} ${a.y.toFixed(2)} A${r} ${r} 0 ${large} 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
-}
-
-/** Dial maximum: 160 km/h (100 mph), grows in steps if you go faster. */
-export function dialMax(speed: number, unit: 'kmh' | 'mph'): number {
-  const base = unit === 'mph' ? 100 : 160;
-  const step = unit === 'mph' ? 20 : 40;
-  return speed <= base ? base : Math.ceil(speed / step) * step;
 }
 
 /** Re-render once per second while a trip runs (stopwatch). */
@@ -65,11 +59,12 @@ export function LiveGauge({ size = SIZE, showTrip = true }: { size?: number; sho
   const now = useNow(startedAt != null);
 
   const speed = speedKmh == null ? null : Math.max(0, unit === 'mph' ? kmToMiles(speedKmh) : speedKmh);
-  const max = dialMax(speed ?? 0, unit);
-  const frac = Math.min(1, (speed ?? 0) / max);
+  const scale = unit === 'mph' ? DIAL_MPH : DIAL_KMH;
+  const frac = dialFraction(speed ?? 0, scale);
   const needle = START + frac * SWEEP;
-  const tickStep = 20;
-  const ticks = Array.from({ length: Math.floor(max / tickStep) + 1 }, (_, i) => i * tickStep);
+  const n = scale.length - 1;
+  // Major tick at every label, minor tick halfway between.
+  const ticks = Array.from({ length: n * 2 + 1 }, (_, i) => ({ f: i / (n * 2), major: i % 2 === 0 }));
   // Short pointer across the ring, so it never covers the big number in the middle.
   const tipOuter = polar(needle, R + STROKE / 2 + 4);
   const tipInner = polar(needle, R - STROKE / 2 - 10);
@@ -83,30 +78,27 @@ export function LiveGauge({ size = SIZE, showTrip = true }: { size?: number; sho
           {frac > 0.005 ? (
             <Path d={arc(START, needle, R)} stroke={theme.colors.accent} strokeWidth={STROKE} fill="none" strokeLinecap="round" />
           ) : null}
-          {ticks.map((v) => {
-            const a = START + (v / max) * SWEEP;
-            const major = v % (tickStep * 2) === 0;
+          {ticks.map(({ f, major }, i) => {
+            const a = START + f * SWEEP;
             const p1 = polar(a, R - STROKE / 2 - 4);
             const p2 = polar(a, R - STROKE / 2 - (major ? 12 : 8));
             return (
-              <Line key={`t${v}`} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={theme.colors.textMuted} strokeWidth={major ? 2 : 1} />
+              <Line key={`t${i}`} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={theme.colors.textMuted} strokeWidth={major ? 2 : 1} />
             );
           })}
-          {ticks
-            .filter((v) => v % (tickStep * 2) === 0)
-            .map((v) => {
-              const lp = polar(START + (v / max) * SWEEP, R - STROKE / 2 - 26);
-              return (
-                <SvgText key={`l${v}`} x={lp.x} y={lp.y + 4} fontSize={11} fontFamily={SVG_FONT} fill={theme.colors.textMuted} textAnchor="middle">
-                  {v}
-                </SvgText>
-              );
-            })}
+          {scale.slice(1).map((v, i) => {
+            const lp = polar(START + ((i + 1) / n) * SWEEP, R - STROKE / 2 - 24);
+            return (
+              <SvgText key={`l${v}`} x={lp.x} y={lp.y + 3.5} fontSize={10} fontFamily={SVG_FONT} fill={theme.colors.textMuted} textAnchor="middle">
+                {v}
+              </SvgText>
+            );
+          })}
           <Line x1={tipInner.x} y1={tipInner.y} x2={tipOuter.x} y2={tipOuter.y} stroke={theme.colors.text} strokeWidth={4} strokeLinecap="round" />
           <Circle cx={tipOuter.x} cy={tipOuter.y} r={4} fill={theme.colors.accent} />
         </Svg>
         <View style={[StyleSheet.absoluteFill, styles.center]} pointerEvents="none">
-          <Text style={{ color: theme.colors.text, fontSize: Math.round(theme.fontSize.gauge * k), fontWeight: '700', fontVariant: ['tabular-nums'], letterSpacing: -2 * k, marginTop: 56 * k }}>
+          <Text style={{ color: theme.colors.text, fontSize: Math.round((speed != null && Math.round(speed) >= 100 ? 54 : 70) * k), fontWeight: '700', fontVariant: ['tabular-nums'], letterSpacing: -2 * k, marginTop: 30 * k }}>
             {speed == null ? '–' : Math.round(speed)}
           </Text>
           <Text style={{ color: theme.colors.textMuted, fontSize: Math.round(theme.fontSize.small * Math.max(1, k * 0.85)), fontWeight: '600', marginTop: -6 * k }}>

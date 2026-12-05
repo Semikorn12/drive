@@ -48,7 +48,8 @@ export default function RootLayout() {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
     // During the intro the page behind it must be the intro colour too, otherwise the area
     // under the home indicator shows a light strip on the iPhone.
-    const bg = showIntro ? brand.splashBackground : t.colors.background;
+    // After the intro: tab-bar colour, so any gap at the very bottom blends into the tab bar.
+    const bg = showIntro ? brand.splashBackground : t.colors.tabBar;
     document.documentElement.style.backgroundColor = bg;
     document.body.style.backgroundColor = bg;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);

@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import { StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { TabIcon, type TabIconName } from '../../components/ui/TabIcon';
@@ -16,14 +17,25 @@ const TABS: { name: string; icon: TabIconName; label: string }[] = [
 export default function TabsLayout() {
   const t = useTheme();
   const { t: tr } = useTranslation();
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: t.colors.accent,
         tabBarInactiveTintColor: t.colors.tabInactive,
-        tabBarStyle: { backgroundColor: t.colors.tabBar, borderTopColor: t.colors.border, borderTopWidth: StyleSheet.hairlineWidth },
-        tabBarLabelStyle: { fontWeight: '500', fontSize: 11 },
+        // Fixed height + room for the home indicator, so icons and labels always fit completely.
+        tabBarStyle: {
+          backgroundColor: t.colors.tabBar,
+          borderTopColor: t.colors.border,
+          borderTopWidth: StyleSheet.hairlineWidth,
+          height: 64 + insets.bottom,
+          paddingTop: 6,
+          paddingBottom: insets.bottom + 6,
+        },
+        // Explicit line height: without it iOS Safari cuts off the bottom of the letters.
+        tabBarLabelStyle: { fontWeight: '500', fontSize: 11, lineHeight: 16 },
+        tabBarItemStyle: { height: 52 },
         sceneStyle: { backgroundColor: t.colors.background },
       }}
     >
