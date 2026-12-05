@@ -111,83 +111,99 @@
   },
   "achievements": {
     "title": "Achievements",
-    "text": "Unlock badges for distance, streaks and special trips. Never for speed.",
-    "summary": "{{done}} of {{total}} unlocked",
+    "text": "Every badge has several levels. Never for high speed.",
+    "summary": "{{done}} of {{total}} levels reached",
     "unlockedOn": "Unlocked on {{date}}",
     "groups": {
       "trips": "Trips",
       "distance": "Distance",
-      "streak": "Streaks",
+      "time": "Driving time",
+      "streak": "Regularity",
       "special": "Special trips"
     },
     "items": {
-      "firstTrip": {
-        "title": "First trip",
-        "desc": "Your first recorded trip"
+      "trips": {
+        "name": "Trips",
+        "tier_one": "{{value}} trip",
+        "tier_other": "{{value}} trips"
       },
-      "trips10": {
-        "title": "10 trips",
-        "desc": "10 trips recorded"
-      },
-      "trips50": {
-        "title": "50 trips",
-        "desc": "50 trips recorded"
-      },
-      "trips100": {
-        "title": "100 trips",
-        "desc": "100 trips recorded"
-      },
-      "km100": {
-        "title": "100 km",
-        "desc": "100 km driven in total"
-      },
-      "km500": {
-        "title": "500 km",
-        "desc": "500 km driven in total"
-      },
-      "km1000": {
-        "title": "1,000 km",
-        "desc": "1,000 km driven in total"
-      },
-      "km5000": {
-        "title": "5,000 km",
-        "desc": "5,000 km driven in total"
-      },
-      "streak3": {
-        "title": "3 days in a row",
-        "desc": "Drove on 3 days in a row"
-      },
-      "streak7": {
-        "title": "A week in a row",
-        "desc": "Drove on 7 days in a row"
-      },
-      "streak30": {
-        "title": "30 days in a row",
-        "desc": "Drove on 30 days in a row"
-      },
-      "longTrip": {
-        "title": "Long haul",
-        "desc": "A single trip over 100 km"
-      },
-      "week200": {
-        "title": "Big week",
-        "desc": "200 km in one week (Mon to Sun)"
-      },
-      "earlyBird": {
-        "title": "Early bird",
-        "desc": "Set off between 4 and 6 am"
-      },
-      "nightOwl": {
-        "title": "Night owl",
-        "desc": "Set off between midnight and 4 am"
+      "tripsDay": {
+        "name": "Busy day",
+        "tier_one": "{{value}} trip in one day",
+        "tier_other": "{{value}} trips in one day"
       },
       "weekend": {
-        "title": "Weekend trip",
-        "desc": "A trip on Saturday or Sunday"
+        "name": "Weekend getaway",
+        "tier_one": "{{value}} weekend trip",
+        "tier_other": "{{value}} weekend trips"
+      },
+      "km": {
+        "name": "Distance",
+        "tier": "{{value}} km driven in total"
+      },
+      "longest": {
+        "name": "Non-stop",
+        "tier": "{{value}} km in one trip"
+      },
+      "dayKm": {
+        "name": "Day trip",
+        "tier": "{{value}} km in one day"
+      },
+      "weekKm": {
+        "name": "Strong week",
+        "tier": "{{value}} km in one week"
+      },
+      "monthKm": {
+        "name": "Strong month",
+        "tier": "{{value}} km in one month"
+      },
+      "hours": {
+        "name": "Behind the wheel",
+        "tier_one": "{{value}} hour of driving in total",
+        "tier_other": "{{value}} hours of driving in total"
+      },
+      "longDrive": {
+        "name": "Endurance",
+        "tier_one": "{{value}} hour in one trip",
+        "tier_other": "{{value}} hours in one trip"
+      },
+      "streak": {
+        "name": "Streak",
+        "tier": "Drove on {{value}} days in a row"
+      },
+      "activeWeeks": {
+        "name": "Keep going",
+        "tier": "Drove in {{value}} different weeks"
+      },
+      "monthDays": {
+        "name": "Commuter",
+        "tier": "Drove on {{value}} days in one month"
+      },
+      "anniversary": {
+        "name": "Anniversary",
+        "tier": "{{value}} days since your first trip"
+      },
+      "earlyBird": {
+        "name": "Early bird",
+        "tier_one": "Started {{value}}× between 4 and 6 am",
+        "tier_other": "Started {{value}}× between 4 and 6 am"
+      },
+      "nightOwl": {
+        "name": "Night owl",
+        "tier_one": "Started {{value}}× between midnight and 4 am",
+        "tier_other": "Started {{value}}× between midnight and 4 am"
+      },
+      "seasons": {
+        "name": "Four seasons",
+        "tier": "Drove in {{value}} seasons"
       }
     },
     "notifTitle": "New achievement: {{title}}",
-    "notifMany": "{{count}} new achievements unlocked"
+    "notifMany": "{{count}} new achievements unlocked",
+    "level": "Level {{level}} of {{total}}",
+    "next": "Next goal: {{goal}}",
+    "allDone": "All levels reached",
+    "levelShort": "Level {{level}}"
   },
   "settings": {
     "title": "Settings",

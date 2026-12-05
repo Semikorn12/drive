@@ -14,7 +14,8 @@ import { onTripOutcome } from './tracking/engine';
  * Never during a trip: achievements are only checked once a trip has been saved.
  */
 
-const KNOWN_KEY = 'achievements.known';
+// v2: achievements have levels now (new ids) – start with a fresh list, silently.
+const KNOWN_KEY = 'achievements.known.v2';
 const KIND_WEEKLY = 'weeklyReview';
 
 Notifications.setNotificationHandler({
@@ -63,9 +64,9 @@ export async function checkNewAchievements(notify = true): Promise<void> {
     content: {
       title:
         fresh.length === 1
-          ? i18n.t('achievements.notifTitle', { title: i18n.t(`achievements.items.${fresh[0].id}.title`) })
+          ? i18n.t('achievements.notifTitle', { title: `${i18n.t(`achievements.items.${fresh[0].family}.name`)} · ${i18n.t('achievements.levelShort', { level: fresh[0].tier + 1 })}` })
           : i18n.t('achievements.notifMany', { count: fresh.length }),
-      body: fresh.length === 1 ? i18n.t(`achievements.items.${fresh[0].id}.desc`) : undefined,
+      body: fresh.length === 1 ? i18n.t(`achievements.items.${fresh[0].family}.tier`, { count: fresh[0].target, value: fresh[0].target.toLocaleString(i18n.language) }) : undefined,
       data: { url: '/achievements' },
     },
     trigger: null,

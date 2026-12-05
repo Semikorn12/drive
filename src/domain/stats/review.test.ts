@@ -25,7 +25,7 @@ describe('weekReview', () => {
   it('achievements unlocked during the week', () => {
     const r = weekReview(trips, start);
     // firstTrip was in the week before; km100 crossed on the 18th (40+30+25+20 = 115)
-    expect(r.newAchievements.map((a) => a.id)).toContain('km100');
+    expect(r.newAchievements.map((a) => a.id)).toContain('km-0');
     expect(r.newAchievements.map((a) => a.id)).not.toContain('firstTrip');
   });
 

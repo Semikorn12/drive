@@ -111,83 +111,99 @@
   },
   "achievements": {
     "title": "Erfolge",
-    "text": "Schalte Abzeichen frei – für Strecke, Serien und besondere Fahrten. Nie für hohes Tempo.",
-    "summary": "{{done}} von {{total}} freigeschaltet",
+    "text": "Jeder Erfolg hat mehrere Stufen. Nie für hohes Tempo.",
+    "summary": "{{done}} von {{total}} Stufen erreicht",
     "unlockedOn": "Freigeschaltet am {{date}}",
     "groups": {
       "trips": "Fahrten",
       "distance": "Strecke",
-      "streak": "Serien",
+      "time": "Fahrzeit",
+      "streak": "Regelmäßigkeit",
       "special": "Besondere Fahrten"
     },
     "items": {
-      "firstTrip": {
-        "title": "Erste Fahrt",
-        "desc": "Deine erste aufgezeichnete Fahrt"
+      "trips": {
+        "name": "Fahrten",
+        "tier_one": "{{value}} Fahrt",
+        "tier_other": "{{value}} Fahrten"
       },
-      "trips10": {
-        "title": "10 Fahrten",
-        "desc": "10 Fahrten aufgezeichnet"
-      },
-      "trips50": {
-        "title": "50 Fahrten",
-        "desc": "50 Fahrten aufgezeichnet"
-      },
-      "trips100": {
-        "title": "100 Fahrten",
-        "desc": "100 Fahrten aufgezeichnet"
-      },
-      "km100": {
-        "title": "100 km",
-        "desc": "Insgesamt 100 km gefahren"
-      },
-      "km500": {
-        "title": "500 km",
-        "desc": "Insgesamt 500 km gefahren"
-      },
-      "km1000": {
-        "title": "1.000 km",
-        "desc": "Insgesamt 1.000 km gefahren"
-      },
-      "km5000": {
-        "title": "5.000 km",
-        "desc": "Insgesamt 5.000 km gefahren"
-      },
-      "streak3": {
-        "title": "3 Tage am Stück",
-        "desc": "An 3 Tagen hintereinander gefahren"
-      },
-      "streak7": {
-        "title": "Eine Woche am Stück",
-        "desc": "An 7 Tagen hintereinander gefahren"
-      },
-      "streak30": {
-        "title": "30 Tage am Stück",
-        "desc": "An 30 Tagen hintereinander gefahren"
-      },
-      "longTrip": {
-        "title": "Langstrecke",
-        "desc": "Eine Fahrt über 100 km"
-      },
-      "week200": {
-        "title": "Starke Woche",
-        "desc": "200 km in einer Woche (Mo bis So)"
-      },
-      "earlyBird": {
-        "title": "Frühaufsteher",
-        "desc": "Losgefahren zwischen 4 und 6 Uhr"
-      },
-      "nightOwl": {
-        "title": "Nachteule",
-        "desc": "Losgefahren zwischen 0 und 4 Uhr"
+      "tripsDay": {
+        "name": "Viel unterwegs",
+        "tier_one": "{{value}} Fahrt an einem Tag",
+        "tier_other": "{{value}} Fahrten an einem Tag"
       },
       "weekend": {
-        "title": "Wochenendausflug",
-        "desc": "Eine Fahrt am Samstag oder Sonntag"
+        "name": "Wochenendausflug",
+        "tier_one": "{{value}} Fahrt am Wochenende",
+        "tier_other": "{{value}} Fahrten am Wochenende"
+      },
+      "km": {
+        "name": "Kilometer",
+        "tier": "{{value}} km insgesamt gefahren"
+      },
+      "longest": {
+        "name": "Am Stück",
+        "tier": "{{value}} km am Stück gefahren"
+      },
+      "dayKm": {
+        "name": "Tagesreise",
+        "tier": "{{value}} km an einem Tag"
+      },
+      "weekKm": {
+        "name": "Starke Woche",
+        "tier": "{{value}} km in einer Woche"
+      },
+      "monthKm": {
+        "name": "Starker Monat",
+        "tier": "{{value}} km in einem Monat"
+      },
+      "hours": {
+        "name": "Am Steuer",
+        "tier_one": "{{value}} Stunde Fahrzeit insgesamt",
+        "tier_other": "{{value}} Stunden Fahrzeit insgesamt"
+      },
+      "longDrive": {
+        "name": "Ausdauer",
+        "tier_one": "{{value}} Stunde am Stück gefahren",
+        "tier_other": "{{value}} Stunden am Stück gefahren"
+      },
+      "streak": {
+        "name": "Serie",
+        "tier": "An {{value}} Tagen hintereinander gefahren"
+      },
+      "activeWeeks": {
+        "name": "Dranbleiben",
+        "tier": "In {{value}} verschiedenen Wochen gefahren"
+      },
+      "monthDays": {
+        "name": "Pendler",
+        "tier": "An {{value}} Tagen in einem Monat gefahren"
+      },
+      "anniversary": {
+        "name": "Jubiläum",
+        "tier": "{{value}} Tage seit deiner ersten Fahrt"
+      },
+      "earlyBird": {
+        "name": "Frühaufsteher",
+        "tier_one": "{{value}}× zwischen 4 und 6 Uhr losgefahren",
+        "tier_other": "{{value}}× zwischen 4 und 6 Uhr losgefahren"
+      },
+      "nightOwl": {
+        "name": "Nachteule",
+        "tier_one": "{{value}}× zwischen 0 und 4 Uhr losgefahren",
+        "tier_other": "{{value}}× zwischen 0 und 4 Uhr losgefahren"
+      },
+      "seasons": {
+        "name": "Vier Jahreszeiten",
+        "tier": "In {{value}} Jahreszeiten gefahren"
       }
     },
     "notifTitle": "Neuer Erfolg: {{title}}",
-    "notifMany": "{{count}} neue Erfolge freigeschaltet"
+    "notifMany": "{{count}} neue Erfolge freigeschaltet",
+    "level": "Stufe {{level}} von {{total}}",
+    "next": "Nächstes Ziel: {{goal}}",
+    "allDone": "Alle Stufen erreicht",
+    "levelShort": "Stufe {{level}}"
   },
   "settings": {
     "title": "Einstellungen",

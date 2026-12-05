@@ -49,8 +49,6 @@ export default function TabsLayout() {
           }}
         />
       ))}
-      {/* Badges: reachable from the week screen, no own tab (5 tabs max). */}
-      <Tabs.Screen name="achievements" options={{ href: null, title: tr('tabs.achievements') }} />
     </Tabs>
   );
 }
