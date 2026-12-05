@@ -1,7 +1,7 @@
 import type { ColorValue } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
-export type TabIconName = 'week' | 'trips' | 'compare' | 'achievements' | 'settings';
+export type TabIconName = 'gauge' | 'week' | 'trips' | 'compare' | 'achievements' | 'settings';
 
 /** Simple stroke icons (own SVGs, no icon-font dependency). */
 export function TabIcon({ name, color, size = 24 }: { name: TabIconName; color: ColorValue; size?: number }) {
@@ -9,6 +9,12 @@ export function TabIcon({ name, color, size = 24 }: { name: TabIconName; color: 
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24">
       {name === 'week' && (
+        <>
+          {/* calendar */}
+          <Path d="M5 6.5h14a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1zM4 10.5h16M8.5 4v4M15.5 4v4" {...common} />
+        </>
+      )}
+      {name === 'gauge' && (
         <>
           {/* mini gauge */}
           <Path d="M4 16 A8 8 0 1 1 20 16" {...common} />

@@ -50,8 +50,12 @@ function useNow(active: boolean) {
   return now;
 }
 
-/** Live speedometer shown while a trip is being recorded. */
-export function LiveGauge() {
+/**
+ * Speedometer. `size` scales the whole dial (the drawing uses a 240×240 grid).
+ * `showTrip` adds trip time + distance under the dial.
+ */
+export function LiveGauge({ size = SIZE, showTrip = true }: { size?: number; showTrip?: boolean } = {}) {
+  const k = size / SIZE;
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const unit = useSettings((s) => s.speedUnit);
@@ -73,8 +77,8 @@ export function LiveGauge() {
 
   return (
     <View style={styles.wrap} accessibilityRole="summary" accessibilityLabel={`${Math.round(speed ?? 0)} ${unit === 'mph' ? 'mph' : 'km/h'}`}>
-      <View style={{ width: SIZE, height: SIZE * 0.86 }}>
-        <Svg width={SIZE} height={SIZE}>
+      <View style={{ width: size, height: size * 0.86 }}>
+        <Svg width={size} height={size} viewBox={`0 0 ${SIZE} ${SIZE}`}>
           <Path d={arc(START, START + SWEEP, R)} stroke={theme.colors.surfaceElevated} strokeWidth={STROKE} fill="none" strokeLinecap="round" />
           {frac > 0.005 ? (
             <Path d={arc(START, needle, R)} stroke={theme.colors.accent} strokeWidth={STROKE} fill="none" strokeLinecap="round" />
@@ -102,14 +106,15 @@ export function LiveGauge() {
           <Circle cx={tipOuter.x} cy={tipOuter.y} r={4} fill={theme.colors.accent} />
         </Svg>
         <View style={[StyleSheet.absoluteFill, styles.center]} pointerEvents="none">
-          <Text style={{ color: theme.colors.text, fontSize: theme.fontSize.gauge, fontWeight: '700', fontVariant: ['tabular-nums'], letterSpacing: -2, marginTop: 56 }}>
+          <Text style={{ color: theme.colors.text, fontSize: Math.round(theme.fontSize.gauge * k), fontWeight: '700', fontVariant: ['tabular-nums'], letterSpacing: -2 * k, marginTop: 56 * k }}>
             {speed == null ? '–' : Math.round(speed)}
           </Text>
-          <Text style={{ color: theme.colors.textMuted, fontSize: theme.fontSize.small, fontWeight: '600', marginTop: -6 }}>
+          <Text style={{ color: theme.colors.textMuted, fontSize: Math.round(theme.fontSize.small * Math.max(1, k * 0.85)), fontWeight: '600', marginTop: -6 * k }}>
             {speed == null ? t('live.noSignal') : unit === 'mph' ? 'mph' : 'km/h'}
           </Text>
         </View>
       </View>
+      {showTrip ? (
       <View style={styles.row}>
         <View style={styles.cell}>
           <Label>{t('live.duration')}</Label>
@@ -122,6 +127,7 @@ export function LiveGauge() {
           </Text>
         </View>
       </View>
+      ) : null}
     </View>
   );
 }

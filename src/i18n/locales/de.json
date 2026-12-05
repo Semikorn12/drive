@@ -11,7 +11,8 @@
     "trips": "Fahrten",
     "compare": "Vergleich",
     "achievements": "Erfolge",
-    "settings": "Einstellungen"
+    "settings": "Mehr",
+    "gauge": "Tacho"
   },
   "onboarding": {
     "step": "Schritt {{current}} von {{total}}",
@@ -90,7 +91,8 @@
     "emptyTitle": "Noch keine Fahrten",
     "emptyText": "Noch keine Fahrt diese Woche. Sobald du fährst, zeichnet Dr!ve sie automatisch auf.",
     "days_one": "{{count}} Tag",
-    "days_other": "{{count}} Tage"
+    "days_other": "{{count}} Tage",
+    "achievementsOpen": "Erfolge"
   },
   "trips": {
     "title": "Fahrten",
@@ -338,5 +340,17 @@
     "none": "In dieser Woche gab es keine Fahrten.",
     "notifTitle": "Dein Wochenrückblick",
     "notifBody": "Schau dir an, wie deine Woche gelaufen ist."
+  },
+  "gaugeScreen": {
+    "allow": "Standort erlauben",
+    "allowHint": "Dr!ve braucht deinen Standort, um dein Tempo zu zeigen und Fahrten zu erkennen. Alles bleibt auf deinem Handy.",
+    "ready": "Bereit – fahr einfach los",
+    "checking": "Bewegung erkannt …",
+    "driving": "Fahrt läuft",
+    "starting": "Warte auf GPS …",
+    "stop": "Erkennung stoppen",
+    "autoOff": "Automatik aus – Standort „Immer“ in den Einstellungen erlauben",
+    "denied": "Standort nicht erlaubt",
+    "deniedHint": "iPhone-Einstellungen → Apps → Safari → Standort → „Erlauben“"
   }
 }

@@ -15,6 +15,7 @@ import { IntroAnimation } from '../components/brand/IntroAnimation';
 import { applyLanguage } from '../i18n';
 import { useTrackingLifecycle } from '../hooks/useTrackingLifecycle';
 import { startWebUpdateChecks } from '../services/webUpdate';
+import { resumeWebTrackingIfWanted } from '../services/tracking/webTracker';
 import { useSettings } from '../state/settingsStore';
 import { useTheme } from '../theme';
 
@@ -37,6 +38,10 @@ export default function RootLayout() {
   useTrackingLifecycle(hydrated && onboardingDone);
   // Browser version: load a newer deploy instead of a cached old one.
   useEffect(() => startWebUpdateChecks(), []);
+  // Browser: switch detection back on if it was on last time (no new "Allow" tap needed).
+  useEffect(() => {
+    if (Platform.OS === 'web' && hydrated && onboardingDone) resumeWebTrackingIfWanted();
+  }, [hydrated, onboardingDone]);
 
   // Browser: colour Safari's bars and the page background like the app (dark or light).
   useEffect(() => {

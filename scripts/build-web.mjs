@@ -24,17 +24,17 @@ execSync(`npx expo export --platform web --output-dir ${OUT} --clear`, {
   env: { ...process.env, EXPO_BASE_URL: BASE, EXPO_PUBLIC_BASE_URL: BASE, EXPO_PUBLIC_BUILD_ID: BUILD_ID },
 });
 writeFileSync(`${OUT}/version.json`, JSON.stringify({ build: BUILD_ID }));
-// Feel like an app on the iPhone: dark browser bars, and full screen (no Safari bars)
+// Feel like an app on the iPhone: light browser bars matching the app, and full screen (no Safari bars)
 // when started from the home screen ("Zum Home-Bildschirm").
 const head = [
-  '<meta name="theme-color" content="#090B10">',
+  '<meta name="theme-color" content="#F4F4F6">',
   '<meta name="apple-mobile-web-app-capable" content="yes">',
   '<meta name="mobile-web-app-capable" content="yes">',
-  '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
+  '<meta name="apple-mobile-web-app-status-bar-style" content="default">',
   '<meta name="apple-mobile-web-app-title" content="Dr!ve">',
   `<link rel="apple-touch-icon" href="${BASE}/apple-touch-icon.png">`,
   `<link rel="manifest" href="${BASE}/manifest.webmanifest">`,
-  '<style>html,body{background:#090B10;overscroll-behavior:none}</style>',
+  '<style>html,body{background:#F4F4F6;overscroll-behavior:none}</style>',
 ].join('');
 let html = readFileSync(`${OUT}/index.html`, 'utf8');
 html = html.replace(/<meta name="viewport" content="([^"]*)"/, (_m, c) =>

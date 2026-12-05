@@ -11,7 +11,8 @@
     "trips": "Trips",
     "compare": "Compare",
     "achievements": "Badges",
-    "settings": "Settings"
+    "settings": "Settings",
+    "gauge": "Gauge"
   },
   "onboarding": {
     "step": "Step {{current}} of {{total}}",
@@ -90,7 +91,8 @@
     "emptyTitle": "No trips yet",
     "emptyText": "No trips this week yet. As soon as you drive, Dr!ve records the trip automatically.",
     "days_one": "{{count}} day",
-    "days_other": "{{count}} days"
+    "days_other": "{{count}} days",
+    "achievementsOpen": "Badges"
   },
   "trips": {
     "title": "Trips",
@@ -338,5 +340,17 @@
     "none": "No trips this week.",
     "notifTitle": "Your weekly review",
     "notifBody": "See how your week went."
+  },
+  "gaugeScreen": {
+    "allow": "Allow location",
+    "allowHint": "Dr!ve needs your location to show your speed and detect trips. Everything stays on your phone.",
+    "ready": "Ready – just drive",
+    "checking": "Movement detected …",
+    "driving": "Trip in progress",
+    "starting": "Waiting for GPS …",
+    "stop": "Stop detection",
+    "autoOff": "Automatic off – allow location “Always” in Settings",
+    "denied": "Location not allowed",
+    "deniedHint": "iPhone Settings → Apps → Safari → Location → “Allow”"
   }
 }

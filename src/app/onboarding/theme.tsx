@@ -7,7 +7,7 @@ import { OptionRow } from '../../components/ui/OptionRow';
 import { useSettings } from '../../state/settingsStore';
 import type { ThemeMode } from '../../theme';
 
-const MODES: ThemeMode[] = ['dark', 'light'];
+const MODES: ThemeMode[] = ['light', 'dark'];
 
 export default function ThemeStep() {
   const { t } = useTranslation();

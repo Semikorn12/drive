@@ -6,10 +6,10 @@ import { TabIcon, type TabIconName } from '../../components/ui/TabIcon';
 import { useTheme } from '../../theme';
 
 const TABS: { name: string; icon: TabIconName; label: string }[] = [
-  { name: 'index', icon: 'week', label: 'tabs.week' },
+  { name: 'index', icon: 'gauge', label: 'tabs.gauge' },
+  { name: 'week', icon: 'week', label: 'tabs.week' },
   { name: 'trips', icon: 'trips', label: 'tabs.trips' },
   { name: 'compare', icon: 'compare', label: 'tabs.compare' },
-  { name: 'achievements', icon: 'achievements', label: 'tabs.achievements' },
   { name: 'settings', icon: 'settings', label: 'tabs.settings' },
 ];
 
@@ -37,6 +37,8 @@ export default function TabsLayout() {
           }}
         />
       ))}
+      {/* Badges: reachable from the week screen, no own tab (5 tabs max). */}
+      <Tabs.Screen name="achievements" options={{ href: null, title: tr('tabs.achievements') }} />
     </Tabs>
   );
 }

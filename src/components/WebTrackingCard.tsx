@@ -65,7 +65,7 @@ export function WebTrackingCard() {
             variant={driving ? 'ghost' : 'primary'}
           />
           {driving ? null : (
-            <Pressable onPress={stopWebTracking} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center', paddingTop: 10 }}>
+            <Pressable onPress={() => stopWebTracking()} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center', paddingTop: 10 }}>
               <Text style={{ color: theme.colors.textMuted, fontWeight: '500', fontSize: 14 }}>{t('web.stop')}</Text>
             </Pressable>
           )}

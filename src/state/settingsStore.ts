@@ -28,7 +28,7 @@ export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
       language: null,
-      themeMode: 'dark',
+      themeMode: 'light',
       speedUnit: 'kmh',
       onboardingDone: false,
       hasHydrated: false,
@@ -40,7 +40,13 @@ export const useSettings = create<SettingsState>()(
     }),
     {
       name: 'drive.settings.v1',
-      version: 1,
+      version: 2,
+      // v2: the app became light by default – switch existing installs to light once.
+      migrate: (persisted, version) => {
+        const state = (persisted ?? {}) as Partial<SettingsState>;
+        if (version < 2) state.themeMode = 'light';
+        return state as SettingsState;
+      },
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ language, themeMode, speedUnit, onboardingDone }) => ({
         language,

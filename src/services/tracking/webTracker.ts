@@ -57,6 +57,33 @@ function toLocationObject(p: GeolocationPosition): Location.LocationObject {
   };
 }
 
+/**
+ * The user's choice "detection on" is remembered in this browser, so the app switches
+ * detection back on by itself on the next start (no need to tap "Allow" every time).
+ */
+const WANTED_KEY = 'drive.web.trackingWanted';
+function setWanted(v: boolean) {
+  try {
+    if (v) localStorage.setItem(WANTED_KEY, '1');
+    else localStorage.removeItem(WANTED_KEY);
+  } catch {
+    // private mode – ignore
+  }
+}
+function isWanted() {
+  try {
+    return localStorage.getItem(WANTED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+/** Called once at app start: resume detection if the user had it on last time. */
+export function resumeWebTrackingIfWanted() {
+  if (typeof window === 'undefined' || !isWanted()) return;
+  void startWebTracking();
+}
+
 /** Asks the browser for location permission and starts watching. */
 export async function startWebTracking() {
   if (typeof navigator === 'undefined' || !navigator.geolocation) {
@@ -64,6 +91,7 @@ export async function startWebTracking() {
     return;
   }
   if (watchId != null) return;
+  setWanted(true);
   useWebTracking.setState({ status: 'starting' });
   // Imported lazily to avoid a circular import (engine → locationModes.web → webTracker).
   const { handleLocations } = await import('./engine');
@@ -74,7 +102,7 @@ export async function startWebTracking() {
     },
     (err) => {
       if (err.code === err.PERMISSION_DENIED) {
-        stopWebTracking();
+        stopWebTracking(false);
         useWebTracking.setState({ status: 'denied' });
       } else {
         useWebTracking.setState({ status: 'error' });
@@ -86,7 +114,9 @@ export async function startWebTracking() {
   await lockScreen();
 }
 
-export function stopWebTracking() {
+/** `byUser` = the user switched it off → don't resume automatically next time. */
+export function stopWebTracking(byUser = true) {
+  if (byUser) setWanted(false);
   if (watchId != null) navigator.geolocation.clearWatch(watchId);
   watchId = null;
   document.removeEventListener('visibilitychange', onVisibility);
