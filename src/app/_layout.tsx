@@ -15,9 +15,9 @@ import { IntroAnimation } from '../components/brand/IntroAnimation';
 import { applyLanguage } from '../i18n';
 import { useTrackingLifecycle } from '../hooks/useTrackingLifecycle';
 import { startWebUpdateChecks } from '../services/webUpdate';
-import { resumeWebTrackingIfWanted } from '../services/tracking/webTracker';
+import { autoStartWebTracking } from '../services/tracking/webTracker';
 import { useSettings } from '../state/settingsStore';
-import { useTheme } from '../theme';
+import { brand, useTheme } from '../theme';
 
 // The native splash only shows the dark blue background; we hide it as soon as the
 // intro overlay (same colour) is on screen, so the hand-over is invisible.
@@ -38,18 +38,27 @@ export default function RootLayout() {
   useTrackingLifecycle(hydrated && onboardingDone);
   // Browser version: load a newer deploy instead of a cached old one.
   useEffect(() => startWebUpdateChecks(), []);
-  // Browser: switch detection back on if it was on last time (no new "Allow" tap needed).
+  // Browser: switch detection on automatically – no "Allow location" tap needed.
   useEffect(() => {
-    if (Platform.OS === 'web' && hydrated && onboardingDone) resumeWebTrackingIfWanted();
+    if (Platform.OS === 'web' && hydrated && onboardingDone) autoStartWebTracking();
   }, [hydrated, onboardingDone]);
 
   // Browser: colour Safari's bars and the page background like the app (dark or light).
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
-    document.documentElement.style.backgroundColor = t.colors.background;
-    document.body.style.backgroundColor = t.colors.background;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.colors.background);
-  }, [t.colors.background]);
+    // During the intro the page behind it must be the intro colour too, otherwise the area
+    // under the home indicator shows a light strip on the iPhone.
+    const bg = showIntro ? brand.splashBackground : t.colors.background;
+    document.documentElement.style.backgroundColor = bg;
+    document.body.style.backgroundColor = bg;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+  }, [t.colors.background, showIntro]);
+
+  // Browser: ask the browser to keep our storage (settings, trips) and never evict it.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof navigator === 'undefined') return;
+    void navigator.storage?.persist?.().catch(() => false);
+  }, []);
   // Sunday review + taps on notifications (phone only).
   useEffect(() => (hydrated && onboardingDone ? startNotifications() : undefined), [hydrated, onboardingDone, language]);
 

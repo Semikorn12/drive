@@ -1,12 +1,12 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { StatusLine, type StatusTone } from '../../components/tracking/StatusLine';
 import { LiveGauge } from '../../components/trip/LiveGauge';
 import { Button } from '../../components/ui/Button';
-import { Screen } from '../../components/ui/Screen';
 import { Body } from '../../components/ui/Typography';
 import { readPermissions } from '../../services/permissions';
 import { manualStart, manualStop } from '../../services/tracking/engine';
@@ -20,7 +20,10 @@ const isWeb = Platform.OS === 'web';
 export default function GaugeScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
-  const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  // The dial takes all the room it can get: measured from the free space above the controls.
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  const onBox = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   const phase = useLive((s) => s.phase);
   const web = useWebTracking();
   const [autoOn, setAutoOn] = useState<boolean | null>(null);
@@ -32,7 +35,8 @@ export default function GaugeScreen() {
   );
 
   const driving = phase === 'driving';
-  const size = Math.min(width - 40, height * 0.48, 380);
+  const tripRow = driving ? 64 : 0; // room for time + distance under the dial while driving
+  const size = Math.max(0, Math.min(box.w - 8, (box.h - tripRow) / 0.86, 560));
 
   // What is going on, in one line.
   const webOn = web.status === 'on' || web.status === 'starting';
@@ -58,35 +62,45 @@ export default function GaugeScreen() {
   const needsAllow = isWeb && !webOn;
 
   return (
-    <Screen>
-      <View style={[styles.gauge, { minHeight: size * 0.86 + 40 }]}>
-        <LiveGauge size={size} showTrip={driving} />
+    <View style={[styles.root, { backgroundColor: theme.colors.background, paddingTop: insets.top + 8 }]}>
+      <View style={styles.gauge} onLayout={onBox}>
+        {size > 0 ? <LiveGauge size={size} showTrip={driving} /> : null}
       </View>
 
-      {needsAllow ? (
-        <View style={{ gap: theme.spacing.md }}>
-          {webProblem ? <StatusLine tone="problem" title={title} detail={detail} /> : <Body muted style={{ textAlign: 'center' }}>{t('gaugeScreen.allowHint')}</Body>}
-          <Button label={t('gaugeScreen.allow')} onPress={() => void startWebTracking()} />
-        </View>
-      ) : (
-        <View style={{ gap: theme.spacing.lg }}>
-          <StatusLine tone={tone} title={title} detail={detail} />
-          <Button
-            label={driving ? t('tracking.manualStop') : t('tracking.manualStart')}
-            onPress={() => void (driving ? manualStop() : manualStart())}
-            variant={driving ? 'ghost' : 'primary'}
-          />
-          {isWeb && !driving ? (
-            <Pressable onPress={() => stopWebTracking()} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center' }}>
-              <Text style={{ color: theme.colors.textMuted, fontSize: 14, fontWeight: '500' }}>{t('gaugeScreen.stop')}</Text>
-            </Pressable>
-          ) : null}
-        </View>
-      )}
-    </Screen>
+      <View style={[styles.controls, { gap: theme.spacing.md }]}>
+        {needsAllow ? (
+          <>
+            {webProblem ? (
+              <StatusLine tone="problem" title={title} detail={detail} />
+            ) : (
+              <Body muted style={{ textAlign: 'center' }}>
+                {t('gaugeScreen.allowHint')}
+              </Body>
+            )}
+            <Button label={t('gaugeScreen.allow')} onPress={() => void startWebTracking()} />
+          </>
+        ) : (
+          <>
+            <StatusLine tone={tone} title={title} detail={detail} />
+            <Button
+              label={driving ? t('tracking.manualStop') : t('tracking.manualStart')}
+              onPress={() => void (driving ? manualStop() : manualStart())}
+              variant={driving ? 'ghost' : 'primary'}
+            />
+            {isWeb && !driving ? (
+              <Pressable onPress={() => stopWebTracking()} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center' }}>
+                <Text style={{ color: theme.colors.textMuted, fontSize: 14, fontWeight: '500' }}>{t('gaugeScreen.stop')}</Text>
+              </Pressable>
+            ) : null}
+          </>
+        )}
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  gauge: { alignItems: 'center', justifyContent: 'center', paddingTop: 8 },
+  root: { flex: 1 },
+  gauge: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  controls: { paddingHorizontal: 16, paddingBottom: 16 },
 });

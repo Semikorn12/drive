@@ -27,14 +27,14 @@ writeFileSync(`${OUT}/version.json`, JSON.stringify({ build: BUILD_ID }));
 // Feel like an app on the iPhone: light browser bars matching the app, and full screen (no Safari bars)
 // when started from the home screen ("Zum Home-Bildschirm").
 const head = [
-  '<meta name="theme-color" content="#F4F4F6">',
+  '<meta name="theme-color" content="#070F2B">',
   '<meta name="apple-mobile-web-app-capable" content="yes">',
   '<meta name="mobile-web-app-capable" content="yes">',
   '<meta name="apple-mobile-web-app-status-bar-style" content="default">',
   '<meta name="apple-mobile-web-app-title" content="Dr!ve">',
   `<link rel="apple-touch-icon" href="${BASE}/apple-touch-icon.png">`,
   `<link rel="manifest" href="${BASE}/manifest.webmanifest">`,
-  '<style>html,body{background:#F4F4F6;overscroll-behavior:none}</style>',
+  '<style>html,body{background:#070F2B;overscroll-behavior:none}#root{min-height:100%}</style>',
 ].join('');
 let html = readFileSync(`${OUT}/index.html`, 'utf8');
 html = html.replace(/<meta name="viewport" content="([^"]*)"/, (_m, c) =>

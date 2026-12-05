@@ -58,29 +58,30 @@ function toLocationObject(p: GeolocationPosition): Location.LocationObject {
 }
 
 /**
- * The user's choice "detection on" is remembered in this browser, so the app switches
- * detection back on by itself on the next start (no need to tap "Allow" every time).
+ * Detection is ON by default in the browser: on every app start we switch it on by ourselves.
+ * Only if the user taps "Stop detection" do we remember that and stay off.
+ * If location is set to "Allow" in the iPhone settings, iOS doesn't ask again.
  */
-const WANTED_KEY = 'drive.web.trackingWanted';
-function setWanted(v: boolean) {
+const STOPPED_KEY = 'drive.web.trackingStopped';
+function setStoppedByUser(v: boolean) {
   try {
-    if (v) localStorage.setItem(WANTED_KEY, '1');
-    else localStorage.removeItem(WANTED_KEY);
+    if (v) localStorage.setItem(STOPPED_KEY, '1');
+    else localStorage.removeItem(STOPPED_KEY);
   } catch {
     // private mode – ignore
   }
 }
-function isWanted() {
+function stoppedByUser() {
   try {
-    return localStorage.getItem(WANTED_KEY) === '1';
+    return localStorage.getItem(STOPPED_KEY) === '1';
   } catch {
     return false;
   }
 }
 
-/** Called once at app start: resume detection if the user had it on last time. */
-export function resumeWebTrackingIfWanted() {
-  if (typeof window === 'undefined' || !isWanted()) return;
+/** Called at app start (after onboarding): switch detection on automatically. */
+export function autoStartWebTracking() {
+  if (typeof window === 'undefined' || stoppedByUser()) return;
   void startWebTracking();
 }
 
@@ -91,7 +92,7 @@ export async function startWebTracking() {
     return;
   }
   if (watchId != null) return;
-  setWanted(true);
+  setStoppedByUser(false);
   useWebTracking.setState({ status: 'starting' });
   // Imported lazily to avoid a circular import (engine → locationModes.web → webTracker).
   const { handleLocations } = await import('./engine');
@@ -114,9 +115,9 @@ export async function startWebTracking() {
   await lockScreen();
 }
 
-/** `byUser` = the user switched it off → don't resume automatically next time. */
+/** `byUser` = the user switched it off → don't switch on automatically next time. */
 export function stopWebTracking(byUser = true) {
-  if (byUser) setWanted(false);
+  if (byUser) setStoppedByUser(true);
   if (watchId != null) navigator.geolocation.clearWatch(watchId);
   watchId = null;
   document.removeEventListener('visibilitychange', onVisibility);
